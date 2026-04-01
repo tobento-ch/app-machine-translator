@@ -1,0 +1,8 @@
+{
+    "Invalid \":param\"": "Ungültig \":param\"",
+    "Invalid request": "Ungültige Anfrage",
+    "Missing \":param\"": "Fehlend \":param\"",
+    "Translating failed": "Übersetzung fehlgeschlagen",
+    "Unknown translator \":name\"": "Unbekannter Übersetzer \":name\"",
+    "User can machine translate.": "Benutzer kann maschinell übersetzen."
+}

@@ -1,0 +1,66 @@
+{
+    "name": "tobento/app-machine-translator",
+    "version": "2.0",
+    "type": "library",
+    "description": "Machine translation integration with optional UI support for applications.",
+    "keywords": [
+        "tobento",
+        "package",
+        "app",
+        "machine",
+        "translator",
+        "translation",
+        "deepl",
+        "google",
+        "azure"
+	],
+    "homepage": "https://www.tobento.ch",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Tobias Strub",
+            "email": "info@tobento.ch",
+            "homepage": "https://www.tobento.ch"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.4",
+        "tobento/app": "^2.0",
+        "tobento/app-http": "^2.0",
+        "tobento/app-migration": "^2.0",
+        "tobento/app-language": "^2.0",
+        "tobento/app-logging": "^2.0",
+        "tobento/app-queue": "^2.0",
+        "tobento/app-translation": "^2.0",
+        "tobento/app-user": "^2.0",
+        "tobento/service-machine-translator": "^2.0",
+        "tobento/service-tag": "^2.0",
+        "tobento/js-notifier": "^1.0"
+    },
+    "suggest": {
+        "tobento/app-view": "May be used for the JavaScript Translator UI."
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.3",
+        "vimeo/psalm": "^6.13",
+        "tobento/app-event": "^2.0",
+        "tobento/app-view": "^2.0",
+        "tobento/app-testing": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tobento\\App\\MachineTranslator\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tobento\\App\\MachineTranslator\\Test\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --testdox --colors=always",
+        "psalm": "vendor/bin/psalm"
+    }
+}
