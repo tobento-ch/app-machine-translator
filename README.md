@@ -267,6 +267,9 @@ $mta = new Attributes([
         // Target field is set individually on each button below:
         //'to' => 'text.de',
 
+        // Select a specific translator (optional):
+        //'translator' => 'deepl', // or 'google', 'openai', etc.
+        
         // Optional messages:
         'empty_message' => 'No text found to translate from.',
         'target_not_empty_message' => 'Target already contains text.',
@@ -355,13 +358,17 @@ When the element is clicked, the following steps occur:
    If no `locale` is provided, the locale is inferred from the last segment of the target name  
    (e.g., `text.de` to `de`).
 
-3. **Send a request to the Translate Feature endpoint**  
+3. **Select the translator (optional)**  
+   If a translator value is provided (e.g., "deepl"), it is included in the request.  
+   If omitted, the system automatically uses the first available translator.
+
+4. **Send a request to the Translate Feature endpoint**  
    A POST request is sent to the configured `url` (usually the `/machine-translate` route).
 
-4. **Write the translated text into the target field**  
+5. **Write the translated text into the target field**  
    The response from the server is inserted into the field defined by `to`.
 
-5. **Display user feedback via js-notifier**  
+6. **Display user feedback via js-notifier**  
    The translator uses **js-notifier** to show:
    - success messages  
    - validation warnings (e.g., empty source field)  
@@ -369,14 +376,28 @@ When the element is clicked, the following steps occur:
 
 This provides a smooth, interactive translation workflow without requiring custom JavaScript.
 
+#### JS-Editor Support
+
+The JavaScript Translator also supports [js-editor](https://github.com/tobento-ch/js-editor) fields.
+If the target field is managed by js-editor, the translated text is automatically written into the editor's content area using its `data-editor-id` attribute.
+
+This allows translation buttons to work seamlessly with rich-text editors in the same way they do with standard `<input>` and `<textarea>` fields.
+
 ### Integration with App CRUD
 
-If you are using [App CRUD](https://github.com/tobento-ch/app-crud), the JavaScript Translator is integrated automatically.  
-Translation buttons and field behaviors are added to CRUD forms without requiring any manual setup.
+When using [App CRUD](https://github.com/tobento-ch/app-crud), the JavaScript Translator integrates through the CRUD field system.  
+Fields that support machine translation automatically render the appropriate `data-machine-translator` attributes, and the JavaScript Translator activates on these attributes without requiring any manual JavaScript setup.
 
-This means CRUD views can offer machine translation out of the box, using the same `data-machine-translator` attributes shown in the example above.
+This means:
 
-For more details on how translatable fields work in CRUD, see the [Translatable Field documentation](https://github.com/tobento-ch/app-crud#translatable-field).
+- translation buttons are added automatically for supported fields  
+- inline-table fields can also use machine translation  
+- js-editor fields receive translated content correctly  
+- custom translator providers can be configured per field  
+
+The behavior is fully driven by the field configuration in App CRUD, while the JavaScript Translator handles the client-side interaction.
+
+For details on configuring translation in CRUD fields, see the [**Machine Translator Field documentation**](https://github.com/tobento-ch/app-crud#machine-translator) in App CRUD.
 
 ## Learn More
 
