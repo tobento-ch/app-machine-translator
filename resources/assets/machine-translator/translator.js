@@ -158,6 +158,7 @@ const translator = (function(window, document) {
             this.el.classList.add('loading');
             
             const locale = this.config.locale || this.from.locale;
+            const translatorName = this.config.translator || null;
             
             fetch(this.config.url, {
                 method: 'POST',
@@ -168,7 +169,8 @@ const translator = (function(window, document) {
                 },
                 body: JSON.stringify({
                     locale: locale,
-                    text: this.from.text
+                    text: this.from.text,
+                    translator: translatorName
                 })
             })
             .then(response => response.json())
@@ -204,10 +206,21 @@ const translator = (function(window, document) {
         applyTranslation(data) {
             if (!this.to || !this.to.el) return;
 
+            const translated = data.translated || '';
+            
+            // Normal input fields
             if ('value' in this.to.el) {
-                this.to.el.value = data.translated || '';
+                this.to.el.value = translated;
             } else {
-                this.to.el.textContent = data.translated || '';
+                this.to.el.textContent = translated;
+            }
+
+            // js-editor support
+            const name = this.to.el.getAttribute('name');
+            const editor = document.querySelector('[data-editor-id="'+name+'"]');
+
+            if (editor) {
+                editor.innerHTML = translated;
             }
         }
     }
