@@ -60,7 +60,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Missing "text or texts"'),
+                'message' => Str::esc('Missing text or texts'),
             ]);
     }
     
@@ -80,7 +80,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Invalid "text"'),
+                'message' => Str::esc('Invalid text'),
             ]);
     }
     
@@ -100,7 +100,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Invalid "text"'),
+                'message' => Str::esc('Invalid text'),
             ]);
     }
     
@@ -120,7 +120,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Missing "locale"'),
+                'message' => Str::esc('Missing locale'),
             ]);
     }
     
@@ -144,7 +144,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Unknown translator "does-not-exist"'),
+                'message' => Str::esc('Unknown translator does-not-exist'),
             ]);
     }
     
@@ -167,7 +167,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Invalid "texts[a]"'),
+                'message' => Str::esc('Invalid texts[a]'),
             ]);
     }
     
@@ -239,7 +239,7 @@ class TranslateTest extends \Tobento\App\Testing\TestCase
         $http->response()
             ->assertStatus(422)
             ->assertJson([
-                'message' => Str::esc('Ungültig "texts[a]"'),
+                'message' => Str::esc('Ungültig texts[a]'),
             ]);
     }
 }
