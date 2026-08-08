@@ -131,28 +131,28 @@ class Translate extends Boot
         // Validate required fields
         if ($text === null && $texts === null) {
             return $responser->json(
-                ['message' => Str::esc(trans('Missing ":param"', [':param' => 'text or texts']))],
+                ['message' => Str::esc(trans('Missing :param', [':param' => 'text or texts']))],
                 422,
             );
         }
         
         if ($text !== null && !is_string($text)) {
             return $responser->json(
-                data: ['message' => Str::esc(trans('Invalid ":param"', [':param' => 'text']))],
+                data: ['message' => Str::esc(trans('Invalid :param', [':param' => 'text']))],
                 code: 422,
             );
         }
 
         if ($texts !== null && !is_array($texts)) {
             return $responser->json(
-                ['message' => Str::esc(trans('Invalid ":param"', [':param' => 'texts']))],
+                ['message' => Str::esc(trans('Invalid :param', [':param' => 'texts']))],
                 422
             );
         }
 
         if ($locale === '') {
             return $responser->json(
-                data: ['message' => Str::esc(trans('Missing ":param"', [':param' => 'locale']))],
+                data: ['message' => Str::esc(trans('Missing :param', [':param' => 'locale']))],
                 code: 422,
             );
         }
@@ -163,7 +163,7 @@ class Translate extends Boot
 
         if (! $translators->has($translatorName)) {
             return $responser->json(
-                data: ['message' => Str::esc(trans('Unknown translator ":name"', [':name' => $translatorName]))],
+                data: ['message' => Str::esc(trans('Unknown translator :name', [':name' => $translatorName]))],
                 code: 422,
             );
         }
@@ -175,7 +175,7 @@ class Translate extends Boot
             
             if ($text === '') {
                 return $responser->json(
-                    ['message' => Str::esc(trans('Invalid ":param"', [':param' => 'text']))],
+                    ['message' => Str::esc(trans('Invalid :param', [':param' => 'text']))],
                     422,
                 );                
             }
@@ -213,7 +213,7 @@ class Translate extends Boot
             foreach ($texts as $key => $value) {
                 if (!is_string($value) || $value === '') {
                     return $responser->json(
-                        ['message' => Str::esc(trans('Invalid ":param"', [':param' => 'texts['.$key.']']))],
+                        ['message' => Str::esc(trans('Invalid :param', [':param' => 'texts['.$key.']']))],
                         422,
                     );
                 }
