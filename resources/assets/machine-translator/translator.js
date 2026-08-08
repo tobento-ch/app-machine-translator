@@ -36,7 +36,19 @@ const translator = (function(window, document) {
         return ('value' in el) ? el.value : el.textContent.trim();
     }
 
-    function resolveFromSelector(key) {
+    function resolveFromSelector(selector) {
+        const el = document.querySelector(selector);
+        if (!el) return null;
+
+        return {
+            el,
+            name: null,
+            locale: null,
+            text: getElementText(el),
+        };
+    }
+
+    function resolveFromNameSelector(key) {
         const name = keyToName(key);
         const el = document.querySelector('[name="'+name+'"]');
         return {
@@ -71,7 +83,17 @@ const translator = (function(window, document) {
         return result;
     }
 
-    function resolveToSelector(key) {
+    function resolveToSelector(selector) {
+        const el = document.querySelector(selector);
+        if (!el) return null;
+
+        return {
+            el,
+            locale: null
+        };
+    }
+    
+    function resolveToNameSelector(key) {
         const name = keyToName(key);
         const el = document.querySelector('[name="'+name+'"]');
         if (!el) return null;
@@ -107,7 +129,9 @@ const translator = (function(window, document) {
             // Target already has text: do not overwrite
             if (this.to && this.to.el) {
                 const current = getElementText(this.to.el);
-                if (current) {
+
+                // Allow translation if target equals source text (placeholder)
+                if (current && current !== this.from.text) {
                     notifier.send({
                         status: 'info',
                         text: this.config.target_not_empty_message || 'Target already contains text.',
@@ -120,21 +144,26 @@ const translator = (function(window, document) {
         }
         resolveFrom() {
             const from = this.config.from;
-
-            // Case 1: from_first
+            
+            // Case: from_selector
+            if (this.config.from_selector) {
+                return resolveFromSelector(this.config.from_selector);
+            }
+            
+            // Case: from_first
             if (this.config.from_first) {
                 return resolveFirstNonEmpty(this.el, this.config.from_first);
             }
 
-            // Case 2: single string
+            // Case: single string (name-based)
             if (typeof from === 'string') {
-                return resolveFromSelector(from);
+                return resolveFromNameSelector(from);
             }
 
-            // Case 3: array of fallbacks
+            // Case: array of fallbacks
             if (Array.isArray(from)) {
                 for (const key of from) {
-                    const result = resolveFromSelector(key);
+                    const result = resolveFromNameSelector(key);
                     if (result && result.text) {
                         return result;
                     }
@@ -145,9 +174,16 @@ const translator = (function(window, document) {
             return null;
         }
         resolveTo() {
-            if (this.config.to) {
-                return resolveToSelector(this.config.to);
+            // Case: to_selector
+            if (this.config.to_selector) {
+                return resolveToSelector(this.config.to_selector);
             }
+
+            // Case: to (name-based)
+            if (this.config.to) {
+                return resolveToNameSelector(this.config.to);
+            }
+
             return null;
         }
         translate() {
