@@ -261,15 +261,23 @@ $mta = new Attributes([
         //'from' => 'text.en', // or 'text[en]' - same result
         //'from' => ['text.en', 'text.fr'],
 
+        // Select source using a CSS selector (optional):
+        // Useful for row-scoped translation in tables (app-translation-web)
+        //'from_selector' => '[data-entity-id="123"] [data-field="message"]',
+
         // Override target locale (optional):
         //'locale' => 'de', // otherwise inferred from last segment of "to"
 
         // Target field is set individually on each button below:
         //'to' => 'text.de',
 
+        // Select target using a CSS selector (optional):
+        // Useful when the target is not a simple input[name="..."]
+        //'to_selector' => '[data-entity-id="123"] textarea[name="translation"]',
+
         // Select a specific translator (optional):
         //'translator' => 'deepl', // or 'google', 'openai', etc.
-        
+
         // Optional messages:
         'empty_message' => 'No text found to translate from.',
         'target_not_empty_message' => 'Target already contains text.',
@@ -349,30 +357,48 @@ The JavaScript Translator activates on any element containing a `data-machine-tr
 When the element is clicked, the following steps occur:
 
 1. **Resolve the source text**  
-   The translator determines which field(s) to read from using:
-   - `from` (explicit source fields), or  
-   - `from_first` (fallback selector inside the nearest `[data-field]` container)
+   The translator determines which field(s) to read from using one of the following:
+
+   - `from_selector` - select the source using a CSS selector  
+     *(useful for row-scoped translation in tables, app-translation-web)*
+
+   - `from_first` - find the first non‑empty field inside the nearest `[data-field]` container
+
+   - `from` - explicit source field name (e.g., `text.en`)
+
+   - `from` (array) - fallback list of field names (first non-empty wins)
 
 2. **Determine the target field**  
-   The `to` attribute specifies where the translated text should be written.  
+   The translator determines where to write the translated text using:
+
+   - `to_selector` - select the target using a CSS selector  
+     *(useful for js-editor, row-scoped translation, or custom layouts)*
+
+   - `to` - explicit target field name (e.g., `text.de`)
+
    If no `locale` is provided, the locale is inferred from the last segment of the target name  
    (e.g., `text.de` to `de`).
 
 3. **Select the translator (optional)**  
-   If a translator value is provided (e.g., "deepl"), it is included in the request.  
+   If a translator value is provided (e.g., `"deepl"`), it is included in the request.  
    If omitted, the system automatically uses the first available translator.
 
 4. **Send a request to the Translate Feature endpoint**  
    A POST request is sent to the configured `url` (usually the `/machine-translate` route).
 
 5. **Write the translated text into the target field**  
-   The response from the server is inserted into the field defined by `to`.
+   The response from the server is inserted into the field defined by `to` or `to_selector`.  
+   js-editor fields are also supported via their `data-editor-id`.
 
 6. **Display user feedback via js-notifier**  
    The translator uses **js-notifier** to show:
    - success messages  
    - validation warnings (e.g., empty source field)  
    - server errors (e.g., translation failed)
+
+   **Smart overwrite protection:**  
+   Translation is only blocked if the target contains *different* text.  
+   If the target contains the *same* text as the source (common after imports), translation proceeds normally.
 
 This provides a smooth, interactive translation workflow without requiring custom JavaScript.
 
