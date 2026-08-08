@@ -1,8 +1,8 @@
 {
-    "Invalid \":param\"": "Invalid \":param\"",
+    "Invalid :param": "Invalid :param",
     "Invalid request": "Invalid request",
-    "Missing \":param\"": "Missing \":param\"",
+    "Missing :param": "Missing :param",
     "Translating failed": "Translating failed",
-    "Unknown translator \":name\"": "Unknown translator \":name\"",
+    "Unknown translator :name": "Unknown translator :name",
     "User can machine translate.": "User can machine translate."
 }
